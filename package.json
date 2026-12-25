@@ -1,0 +1,1 @@
+{ "name": "grossiste237-b2b", "scripts": { "dev": "next dev", "build": "next build" }, "dependencies": { "next": "14.2.5", "react": "^18.3.1", "react-dom": "^18.3.1" } }
