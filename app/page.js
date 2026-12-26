@@ -1,10 +1,9 @@
 "use client";
-import React, { useState } from 'react';
+import React, { useState } from "react";
 
 export default function Home() {
   const numero = "237657561288";
 
-  // Catalogue avec tarifs dégressifs façon Alibaba
   const produits = [
     {
       id: 1,
@@ -21,7 +20,7 @@ export default function Home() {
       stock: "En stock (450+)",
       origine: "Cameroun / Import",
       img: "🛢️",
-      desc: "Bidon 20L - Huile végétale raffinée triple filtrage, idéale boutiques & restaurants."
+      desc: "Bidon 20L - Huile végétale raffinée triple filtrage, idéale boutiques & restaurants.",
     },
     {
       id: 2,
@@ -38,7 +37,7 @@ export default function Home() {
       stock: "En stock (800+)",
       origine: "Thaïlande 100%",
       img: "🌾",
-      desc: "Riz long grain parfumé brisure fine - Sac tissé haute résistance 50kg."
+      desc: "Riz long grain parfumé brisure fine - Sac tissé haute résistance 50kg.",
     },
     {
       id: 3,
@@ -55,7 +54,7 @@ export default function Home() {
       stock: "Arrivage 48h",
       origine: "Cameroun",
       img: "🧼",
-      desc: "Savon de ménage multi-usage - Carton renforcé de 20 morceaux de 250g."
+      desc: "Savon de ménage multi-usage - Carton renforcé de 20 morceaux de 250g.",
     },
     {
       id: 4,
@@ -72,7 +71,7 @@ export default function Home() {
       stock: "En stock (320+)",
       origine: "Import Premium",
       img: "🍝",
-      desc: "Pâtes alimentaires blé dur - Carton de 20 paquets de 500g."
+      desc: "Pâtes alimentaires blé dur - Carton de 20 paquets de 500g.",
     },
     {
       id: 5,
@@ -89,7 +88,7 @@ export default function Home() {
       stock: "En stock (500+)",
       origine: "Import Certifié",
       img: "🥛",
-      desc: "Lait concentré sucré/non sucré - Carton de 24 boîtes."
+      desc: "Lait concentré sucré/non sucré - Carton de 24 boîtes.",
     },
     {
       id: 6,
@@ -106,31 +105,38 @@ export default function Home() {
       stock: "En stock (600+)",
       origine: "Import Certifié",
       img: "🍅",
-      desc: "Double concentré de tomate 400g boîte métal - Carton de 24 unités."
+      desc: "Double concentré de tomate 400g boîte métal - Carton de 24 unités.",
     },
   ];
 
-  const categories = ["Toutes les catégories", "Huiles & Graisses", "Céréales & Grains", "Épicerie Sèche", "Produits Laitiers", "Hygiène & Ménage"];
+  const categories = [
+    "Toutes les catégories",
+    "Huiles & Graisses",
+    "Céréales & Grains",
+    "Épicerie Sèche",
+    "Produits Laitiers",
+    "Hygiène & Ménage",
+  ];
 
   const [recherche, setRecherche] = useState("");
   const [categorieActive, setCategorieActive] = useState("Toutes les catégories");
   const [panier, setPanier] = useState([]);
   const [panierOuvert, setPanierOuvert] = useState(false);
 
-  // États pour la demande de devis sur mesure (RFQ façon Alibaba)
   const [rfqProduit, setRfqProduit] = useState("");
   const [rfqQuantite, setRfqQuantite] = useState("50 cartons");
   const [rfqVille, setRfqVille] = useState("Douala");
   const [rfqActivite, setRfqActivite] = useState("Boutique / Alimentation");
 
-  // Calcul automatique du prix unitaire selon la quantité (Palier Alibaba)
   const obtenirPrixUnitaire = (produit, qte) => {
     const palier = produit.paliers.find((p) => qte >= p.min && qte <= p.max);
     return palier ? palier.prix : produit.paliers[0].prix;
   };
 
   const produitsFiltres = produits.filter((p) => {
-    const matchCat = categorieActive === "Toutes les catégories" || p.categorie === categorieActive;
+    const matchCat =
+      categorieActive === "Toutes les catégories" ||
+      p.categorie === categorieActive;
     const matchSearch =
       p.nom.toLowerCase().includes(recherche.toLowerCase()) ||
       p.ref.toLowerCase().includes(recherche.toLowerCase()) ||
@@ -155,12 +161,15 @@ export default function Home() {
   const modifierQte = (id, delta) => {
     setPanier((prev) =>
       prev
-        .map((item) => (item.id === id ? { ...item, qte: item.qte + delta } : item))
+        .map((item) =>
+          item.id === id ? { ...item, qte: item.qte + delta } : item
+        )
         .filter((item) => item.qte > 0)
     );
   };
 
   const totalArticles = panier.reduce((acc, item) => acc + item.qte, 0);
+
   const totalFinal = panier.reduce((acc, item) => {
     const prixPalier = obtenirPrixUnitaire(item, item.qte);
     return acc + prixPalier * item.qte;
@@ -195,45 +204,113 @@ export default function Home() {
   const envoyerRFQ = (e) => {
     e.preventDefault();
     const texte = `📋 *DEMANDE DE COTATION (RFQ) - GROSSISTE237*\n\n• *Produit(s) recherché(s) :* ${rfqProduit || "Catalogue général"}\n• *Quantité estimée :* ${rfqQuantite}\n• *Ville de livraison :* ${rfqVille}\n• *Profil acheteur :* ${rfqActivite}\n\nMerci de me transmettre votre meilleure offre usine.`;
-    window.open(`https://wa.me/${numero}?text=${encodeURIComponent(texte)}`, "_blank");
+    window.open(
+      `https://wa.me/${numero}?text=${encodeURIComponent(texte)}`,
+      "_blank"
+    );
   };
 
   return (
-    <div style={{ fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif', background: '#f4f6f9', color: '#111827', margin: 0, padding: 0 }}>
-      
-      {/* TOP BAR ALIBABA STYLE */}
-      <div style={{ background: '#0f172a', color: '#e2e8f0', fontSize: '12px', padding: '8px 20px' }}>
-        <div style={{ maxWidth: '1240px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
-            <span style={{ color: '#4ade80', fontWeight: '700' }}>✓ Fournisseur Vérifié Cameroun</span>
+    <div
+      style={{
+        fontFamily:
+          'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
+        background: "#f4f6f9",
+        color: "#111827",
+        margin: 0,
+        padding: 0,
+      }}
+    >
+      {/* TOP BAR */}
+      <div
+        style={{
+          background: "#0f172a",
+          color: "#e2e8f0",
+          fontSize: "12px",
+          padding: "8px 20px",
+        }}
+      >
+        <div
+          style={{
+            maxWidth: "1240px",
+            margin: "0 auto",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            flexWrap: "wrap",
+            gap: "10px",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: "15px" }}>
+            <span style={{ color: "#4ade80", fontWeight: "700" }}>
+              ✓ Fournisseur Vérifié Cameroun
+            </span>
             <span>|</span>
             <span>🛡️ Paiement 100% sécurisé à la livraison</span>
           </div>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "15px" }}>
             <span>🚚 Expédition Douala • Yaoundé • Régions</span>
-            <a href="#rfq" style={{ color: '#fb923c', fontWeight: '700', textDecoration: 'none' }}>Demander un devis (RFQ) →</a>
+            <a
+              href="#rfq"
+              style={{
+                color: "#fb923c",
+                fontWeight: "700",
+                textDecoration: "none",
+              }}
+            >
+              Demander un devis (RFQ) →
+            </a>
           </div>
         </div>
       </div>
 
-      {/* HEADER PRINCIPAL AVEC BARRE DE RECHERCHE INTEGREE */}
-      <header style={{ background: 'white', padding: '16px 20px', borderBottom: '1px solid #e2e8f0', position: 'sticky', top: 0, zIndex: 40, boxShadow: '0 2px 10px rgba(0,0,0,0.04)' }}>
-        <div style={{ maxWidth: '1240px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '20px', flexWrap: 'wrap' }}>
-          
-          {/* Logo */}
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-            <div style={{ background: 'linear-gradient(135deg, #16a34a, #15803d)', color: 'white', width: '40px', height: '40px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '900', fontSize: '20px' }}>
+      {/* HEADER */}
+      <header
+        style={{
+          background: "white",
+          padding: "16px 20px",
+          borderBottom: "1px solid #e2e8f0",
+          position: "sticky",
+          top: 0,
+          zIndex: 40,
+          boxShadow: "0 2px 10px rgba(0,0,0,0.04)",
+        }}
+      >
+        <div
+          style={{
+            maxWidth: "1240px",
+            margin: "0 auto",
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: "20px",
+            flexWrap: "wrap",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+            <div
+              style={{
+                background: "linear-gradient(135deg, #16a34a, #15803d)",
+                color: "white",
+                width: "40px",
+                height: "40px",
+                borderRadius: "10px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                fontWeight: "900",
+                fontSize: "20px",
+              }}
+            >
               G
             </div>
             <div>
-              <h1 style={{ fontSize: '22px', fontWeight: '900', color: '#0f172a', margin: 0, letterSpacing: '-0.5px' }}>
-                Grossiste<span style={{ color: '#16a34a' }}>237</span><span style={{ fontSize: '12px', background: '#ffedd5', color: '#ea580c', padding: '2px 6px', borderRadius: '4px', marginLeft: '5px', verticalAlign: 'middle' }}>B2B</span>
-              </h1>
-              <p style={{ fontSize: '11px', color: '#64748b', margin: 0 }}>Plateforme d&apos;Approvisionnement Direct</p>
-            </div>
-          </div>
-
-          {/* Barre de recherche centrale style Alibaba */}
-          <div style={{ flex: '1', minWidth: '280px', maxWidth: '520px', display: 'flex', border: '2px solid #16a34a', borderRadius: '999px', overflow: 'hidden', background: '#f8fafc' }}>
-            <input
-              type="text"
+              <h1
+                style={{
+                  fontSize: "22px",
+                  fontWeight: "900",
+                  color: "#0f172a",
+                  margin: 0,
+                  letterSpacing: "-0.5px",
+                }}
+              >
