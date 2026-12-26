@@ -1,4 +1,4 @@
-
+"use client";
 import React, { useState } from "react";
 
 export default function Home() {
@@ -19,6 +19,9 @@ export default function Home() {
       prixConseilleDetail: 28000,
       stock: "En stock (450+)",
       origine: "Cameroun / Import",
+      badge: "Top Vente",
+      accentColor: "#f59e0b",
+      bgIcon: "#fef3c7",
       img: "🛢️",
       desc: "Bidon 20L - Huile végétale raffinée triple filtrage, idéale boutiques & restaurants.",
     },
@@ -36,6 +39,9 @@ export default function Home() {
       prixConseilleDetail: 33500,
       stock: "En stock (800+)",
       origine: "Thaïlande 100%",
+      badge: "Forte Marge",
+      accentColor: "#16a34a",
+      bgIcon: "#dcfce7",
       img: "🌾",
       desc: "Riz long grain parfumé brisure fine - Sac tissé haute résistance 50kg.",
     },
@@ -53,6 +59,9 @@ export default function Home() {
       prixConseilleDetail: 17500,
       stock: "Arrivage 48h",
       origine: "Cameroun",
+      badge: "Bientôt Dispo",
+      accentColor: "#0284c7",
+      bgIcon: "#e0f2fe",
       img: "🧼",
       desc: "Savon de ménage multi-usage - Carton renforcé de 20 morceaux de 250g.",
     },
@@ -70,6 +79,9 @@ export default function Home() {
       prixConseilleDetail: 20500,
       stock: "En stock (320+)",
       origine: "Import Premium",
+      badge: "Rotation Rapide",
+      accentColor: "#ea580c",
+      bgIcon: "#ffedd5",
       img: "🍝",
       desc: "Pâtes alimentaires blé dur - Carton de 20 paquets de 500g.",
     },
@@ -87,6 +99,9 @@ export default function Home() {
       prixConseilleDetail: 25000,
       stock: "En stock (500+)",
       origine: "Import Certifié",
+      badge: "Essentiel",
+      accentColor: "#2563eb",
+      bgIcon: "#dbeafe",
       img: "🥛",
       desc: "Lait concentré sucré/non sucré - Carton de 24 boîtes.",
     },
@@ -104,6 +119,9 @@ export default function Home() {
       prixConseilleDetail: 23000,
       stock: "En stock (600+)",
       origine: "Import Certifié",
+      badge: "Prix Usine",
+      accentColor: "#dc2626",
+      bgIcon: "#fee2e2",
       img: "🍅",
       desc: "Double concentré de tomate 400g boîte métal - Carton de 24 unités.",
     },
@@ -198,14 +216,14 @@ export default function Home() {
     message += `💰 *TOTAL NET À PAYER : ${formatPrix(totalFinal)}*\n\n`;
     message += `📍 *Ville & Quartier de livraison :* \n`;
     message += `💳 *Mode de paiement :* Espèces / OM / MoMo à la livraison`;
-    return `https://wa.me/${numero}?text=${encodeURIComponent(message)}`;
+    return `https://wa.me{numero}?text=${encodeURIComponent(message)}`;
   };
 
   const envoyerRFQ = (e) => {
     e.preventDefault();
     const texte = `📋 *DEMANDE DE COTATION (RFQ) - GROSSISTE237*\n\n• *Produit(s) recherché(s) :* ${rfqProduit || "Catalogue général"}\n• *Quantité estimée :* ${rfqQuantite}\n• *Ville de livraison :* ${rfqVille}\n• *Profil acheteur :* ${rfqActivite}\n\nMerci de me transmettre votre meilleure offre usine.`;
     window.open(
-      `https://wa.me/${numero}?text=${encodeURIComponent(texte)}`,
+      `https://wa.me{numero}?text=${encodeURIComponent(texte)}`,
       "_blank"
     );
   };
@@ -215,19 +233,21 @@ export default function Home() {
       style={{
         fontFamily:
           'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-        background: "#f4f6f9",
-        color: "#111827",
+        background: "#f1f5f9",
+        color: "#0f172a",
         margin: 0,
         padding: 0,
+        minHeight: "100vh",
       }}
     >
-      {/* TOP BAR */}
+      {/* BARRE SUPERIEURE DE CONFIANCE */}
       <div
         style={{
-          background: "#0f172a",
-          color: "#e2e8f0",
+          background: "linear-gradient(90deg, #020617 0%, #0f172a 100%)",
+          color: "#cbd5e1",
           fontSize: "12px",
-          padding: "8px 20px",
+          padding: "9px 20px",
+          borderBottom: "1px solid rgba(255,255,255,0.08)",
         }}
       >
         <div
@@ -241,15 +261,23 @@ export default function Home() {
             gap: "10px",
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: "15px" }}>
-            <span style={{ color: "#4ade80", fontWeight: "700" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+            <span
+              style={{
+                color: "#4ade80",
+                fontWeight: "700",
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "5px",
+              }}
+            >
               ✓ Fournisseur Vérifié Cameroun
             </span>
-            <span>|</span>
-            <span>🛡️ Paiement 100% sécurisé à la livraison</span>
+            <span style={{ opacity: 0.3 }}>|</span>
+            <span>🛡️ Paiement 100% à la livraison après contrôle</span>
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: "15px" }}>
-            <span>🚚 Expédition Douala • Yaoundé • Régions</span>
+          <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
+            <span>🚚 Expédition Express Douala • Yaoundé • Régions</span>
             <a
               href="#rfq"
               style={{
@@ -258,22 +286,23 @@ export default function Home() {
                 textDecoration: "none",
               }}
             >
-              Demander un devis (RFQ) →
+              Devis Gros Volume (RFQ) →
             </a>
           </div>
         </div>
       </div>
 
-      {/* HEADER */}
+      {/* HEADER GLASSMORPHISM */}
       <header
         style={{
-          background: "white",
+          background: "rgba(255, 255, 255, 0.96)",
+          backdropFilter: "blur(12px)",
           padding: "16px 20px",
           borderBottom: "1px solid #e2e8f0",
           position: "sticky",
           top: 0,
           zIndex: 40,
-          boxShadow: "0 2px 10px rgba(0,0,0,0.04)",
+          boxShadow: "0 4px 20px rgba(15, 23, 42, 0.05)",
         }}
       >
         <div
@@ -282,35 +311,3 @@ export default function Home() {
             margin: "0 auto",
             display: "flex",
             justifyContent: "space-between",
-            alignItems: "center",
-            gap: "20px",
-            flexWrap: "wrap",
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-            <div
-              style={{
-                background: "linear-gradient(135deg, #16a34a, #15803d)",
-                color: "white",
-                width: "40px",
-                height: "40px",
-                borderRadius: "10px",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontWeight: "900",
-                fontSize: "20px",
-              }}
-            >
-              G
-            </div>
-            <div>
-              <h1
-                style={{
-                  fontSize: "22px",
-                  fontWeight: "900",
-                  color: "#0f172a",
-                  margin: 0,
-                  letterSpacing: "-0.5px",
-                }}
-              >
