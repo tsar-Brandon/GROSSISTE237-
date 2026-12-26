@@ -1,76 +1,239 @@
+"use client";
+import React, { useState } from 'react';
+
 export default function Home() {
   const numero = "237657561288";
-  
+
+  // Catalogue avec tarifs dégressifs façon Alibaba
   const produits = [
-    { nom: "Carton Huile Végétale 20L", prix: "25,000 FCFA", stock: "En stock", img: "🛢️", desc: "Bidon 20L - Qualité supérieure" },
-    { nom: "Sac Riz Parfumé 50kg", prix: "30,000 FCFA", stock: "En stock", img: "🌾", desc: "Riz Thai 100% - Sac 50kg" },
-    { nom: "Carton Savon SNH 250g x20", prix: "15,000 FCFA", stock: "Bientôt", img: "🧼", desc: "Savon de ménage - Carton de 20" },
-    { nom: "Carton Spaghetti 500g x20", prix: "18,000 FCFA", stock: "En stock", img: "🍝", desc: "Pâtes alimentaires - 20 paquets" },
-    { nom: "Carton Lait Concentré x24", prix: "22,000 FCFA", stock: "En stock", img: "🥛", desc: "Lait Bonnet Rouge - 24 boîtes" },
-    { nom: "Carton Tomate Concentrée x24", prix: "20,000 FCFA", stock: "En stock", img: "🍅", desc: "Concentré de tomate 400g" },
+    {
+      id: 1,
+      nom: "Carton Huile Végétale 20L",
+      ref: "G237-HUI-20L",
+      categorie: "Huiles & Graisses",
+      moq: 1,
+      paliers: [
+        { min: 1, max: 9, prix: 25000 },
+        { min: 10, max: 49, prix: 24000 },
+        { min: 50, max: 9999, prix: 23000 },
+      ],
+      prixConseilleDetail: 28000,
+      stock: "En stock (450+)",
+      origine: "Cameroun / Import",
+      img: "🛢️",
+      desc: "Bidon 20L - Huile végétale raffinée triple filtrage, idéale boutiques & restaurants."
+    },
+    {
+      id: 2,
+      nom: "Sac Riz Parfumé 50kg",
+      ref: "G237-RIZ-50K",
+      categorie: "Céréales & Grains",
+      moq: 1,
+      paliers: [
+        { min: 1, max: 9, prix: 30000 },
+        { min: 10, max: 49, prix: 29000 },
+        { min: 50, max: 9999, prix: 28000 },
+      ],
+      prixConseilleDetail: 33500,
+      stock: "En stock (800+)",
+      origine: "Thaïlande 100%",
+      img: "🌾",
+      desc: "Riz long grain parfumé brisure fine - Sac tissé haute résistance 50kg."
+    },
+    {
+      id: 3,
+      nom: "Carton Savon SNH 250g x20",
+      ref: "G237-SAV-250",
+      categorie: "Hygiène & Ménage",
+      moq: 2,
+      paliers: [
+        { min: 2, max: 9, prix: 15000 },
+        { min: 10, max: 49, prix: 14500 },
+        { min: 50, max: 9999, prix: 13800 },
+      ],
+      prixConseilleDetail: 17500,
+      stock: "Arrivage 48h",
+      origine: "Cameroun",
+      img: "🧼",
+      desc: "Savon de ménage multi-usage - Carton renforcé de 20 morceaux de 250g."
+    },
+    {
+      id: 4,
+      nom: "Carton Spaghetti 500g x20",
+      ref: "G237-SPA-500",
+      categorie: "Épicerie Sèche",
+      moq: 1,
+      paliers: [
+        { min: 1, max: 9, prix: 18000 },
+        { min: 10, max: 49, prix: 17200 },
+        { min: 50, max: 9999, prix: 16500 },
+      ],
+      prixConseilleDetail: 20500,
+      stock: "En stock (320+)",
+      origine: "Import Premium",
+      img: "🍝",
+      desc: "Pâtes alimentaires blé dur - Carton de 20 paquets de 500g."
+    },
+    {
+      id: 5,
+      nom: "Carton Lait Concentré x24",
+      ref: "G237-LAI-24B",
+      categorie: "Produits Laitiers",
+      moq: 1,
+      paliers: [
+        { min: 1, max: 9, prix: 22000 },
+        { min: 10, max: 49, prix: 21200 },
+        { min: 50, max: 9999, prix: 20500 },
+      ],
+      prixConseilleDetail: 25000,
+      stock: "En stock (500+)",
+      origine: "Import Certifié",
+      img: "🥛",
+      desc: "Lait concentré sucré/non sucré - Carton de 24 boîtes."
+    },
+    {
+      id: 6,
+      nom: "Carton Tomate Concentrée x24",
+      ref: "G237-TOM-400",
+      categorie: "Épicerie Sèche",
+      moq: 1,
+      paliers: [
+        { min: 1, max: 9, prix: 20000 },
+        { min: 10, max: 49, prix: 19200 },
+        { min: 50, max: 9999, prix: 18500 },
+      ],
+      prixConseilleDetail: 23000,
+      stock: "En stock (600+)",
+      origine: "Import Certifié",
+      img: "🍅",
+      desc: "Double concentré de tomate 400g boîte métal - Carton de 24 unités."
+    },
   ];
 
+  const categories = ["Toutes les catégories", "Huiles & Graisses", "Céréales & Grains", "Épicerie Sèche", "Produits Laitiers", "Hygiène & Ménage"];
+
+  const [recherche, setRecherche] = useState("");
+  const [categorieActive, setCategorieActive] = useState("Toutes les catégories");
+  const [panier, setPanier] = useState([]);
+  const [panierOuvert, setPanierOuvert] = useState(false);
+
+  // États pour la demande de devis sur mesure (RFQ façon Alibaba)
+  const [rfqProduit, setRfqProduit] = useState("");
+  const [rfqQuantite, setRfqQuantite] = useState("50 cartons");
+  const [rfqVille, setRfqVille] = useState("Douala");
+  const [rfqActivite, setRfqActivite] = useState("Boutique / Alimentation");
+
+  // Calcul automatique du prix unitaire selon la quantité (Palier Alibaba)
+  const obtenirPrixUnitaire = (produit, qte) => {
+    const palier = produit.paliers.find((p) => qte >= p.min && qte <= p.max);
+    return palier ? palier.prix : produit.paliers[0].prix;
+  };
+
+  const produitsFiltres = produits.filter((p) => {
+    const matchCat = categorieActive === "Toutes les catégories" || p.categorie === categorieActive;
+    const matchSearch =
+      p.nom.toLowerCase().includes(recherche.toLowerCase()) ||
+      p.ref.toLowerCase().includes(recherche.toLowerCase()) ||
+      p.desc.toLowerCase().includes(recherche.toLowerCase());
+    return matchCat && matchSearch;
+  });
+
+  const ajouterAuPanier = (produit, qteAjout = 1) => {
+    const qteInitiale = Math.max(qteAjout, produit.moq);
+    setPanier((prev) => {
+      const existe = prev.find((item) => item.id === produit.id);
+      if (existe) {
+        return prev.map((item) =>
+          item.id === produit.id ? { ...item, qte: item.qte + qteAjout } : item
+        );
+      }
+      return [...prev, { ...produit, qte: qteInitiale }];
+    });
+    setPanierOuvert(true);
+  };
+
+  const modifierQte = (id, delta) => {
+    setPanier((prev) =>
+      prev
+        .map((item) => (item.id === id ? { ...item, qte: item.qte + delta } : item))
+        .filter((item) => item.qte > 0)
+    );
+  };
+
+  const totalArticles = panier.reduce((acc, item) => acc + item.qte, 0);
+  const totalFinal = panier.reduce((acc, item) => {
+    const prixPalier = obtenirPrixUnitaire(item, item.qte);
+    return acc + prixPalier * item.qte;
+  }, 0);
+
+  const economiesPaliers = panier.reduce((acc, item) => {
+    const prixBase = item.paliers[0].prix;
+    const prixPalier = obtenirPrixUnitaire(item, item.qte);
+    return acc + (prixBase - prixPalier) * item.qte;
+  }, 0);
+
+  const formatPrix = (montant) => montant.toLocaleString("fr-FR") + " FCFA";
+
+  const genererLienWhatsAppPanier = () => {
+    let message = "🇨🇲 *BON DE COMMANDE B2B - GROSSISTE237*\n";
+    message += "────────────────────\n";
+    panier.forEach((item) => {
+      const pu = obtenirPrixUnitaire(item, item.qte);
+      message += `▪ *${item.qte}x* ${item.nom} [${item.ref}]\n   ↳ PU palier : ${formatPrix(pu)} | Sous-total : *${formatPrix(pu * item.qte)}*\n`;
+    });
+    message += "────────────────────\n";
+    message += `📦 *Volume total :* ${totalArticles} unité(s)\n`;
+    if (economiesPaliers > 0) {
+      message += `📉 *Économie tarif gros :* -${formatPrix(economiesPaliers)}\n`;
+    }
+    message += `💰 *TOTAL NET À PAYER : ${formatPrix(totalFinal)}*\n\n`;
+    message += `📍 *Ville & Quartier de livraison :* \n`;
+    message += `💳 *Mode de paiement :* Espèces / OM / MoMo à la livraison`;
+    return `https://wa.me/${numero}?text=${encodeURIComponent(message)}`;
+  };
+
+  const envoyerRFQ = (e) => {
+    e.preventDefault();
+    const texte = `📋 *DEMANDE DE COTATION (RFQ) - GROSSISTE237*\n\n• *Produit(s) recherché(s) :* ${rfqProduit || "Catalogue général"}\n• *Quantité estimée :* ${rfqQuantite}\n• *Ville de livraison :* ${rfqVille}\n• *Profil acheteur :* ${rfqActivite}\n\nMerci de me transmettre votre meilleure offre usine.`;
+    window.open(`https://wa.me/${numero}?text=${encodeURIComponent(texte)}`, "_blank");
+  };
+
   return (
-    <div style={{fontFamily: 'system-ui, Arial', background: '#f9fafb', margin: 0, padding: 0}}>
+    <div style={{ fontFamily: 'system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif', background: '#f4f6f9', color: '#111827', margin: 0, padding: 0 }}>
       
-      {/* HEADER */}
-      <header style={{background: 'white', padding: '15px 20px', boxShadow: '0 1px 3px rgba(0,0,0,0.1)', position: 'sticky', top: 0}}>
-        <div style={{maxWidth: '1100px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center'}}>
-          <div>
-            <h1 style={{fontSize: '22px', fontWeight: 'bold', color: '#166534', margin: 0}}>Grossiste237<span style={{color: '#16a34a'}}>.B2B</span></h1>
-            <p style={{fontSize: '12px', color: '#6b7280', margin: 0}}>Prix Usine Direct</p>
+      {/* TOP BAR ALIBABA STYLE */}
+      <div style={{ background: '#0f172a', color: '#e2e8f0', fontSize: '12px', padding: '8px 20px' }}>
+        <div style={{ maxWidth: '1240px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+            <span style={{ color: '#4ade80', fontWeight: '700' }}>✓ Fournisseur Vérifié Cameroun</span>
+            <span>|</span>
+            <span>🛡️ Paiement 100% sécurisé à la livraison</span>
           </div>
-          <a href={`https://wa.me/${numero}`} style={{background: '#16a34a', color: 'white', padding: '10px 18px', borderRadius: '8px', textDecoration: 'none', fontWeight: 'bold', fontSize: '14px'}}>
-            📱 WhatsApp
-          </a>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '15px' }}>
+            <span>🚚 Expédition Douala • Yaoundé • Régions</span>
+            <a href="#rfq" style={{ color: '#fb923c', fontWeight: '700', textDecoration: 'none' }}>Demander un devis (RFQ) →</a>
+          </div>
         </div>
-      </header>
+      </div>
 
-      {/* BANNIERE */}
-      <section style={{background: 'linear-gradient(135deg, #15803d 0%, #16a34a 100%)', color: 'white', padding: '50px 20px', textAlign: 'center'}}>
-        <h2 style={{fontSize: '32px', fontWeight: 'bold', margin: '0 0 10px 0'}}>Grossiste N°1 au Cameroun</h2>
-        <p style={{fontSize: '16px', margin: 0}}>Livraison 24h à Douala & Yaoundé • Minimum 1 Carton • Paiement à la livraison</p>
-      </section>
+      {/* HEADER PRINCIPAL AVEC BARRE DE RECHERCHE INTEGREE */}
+      <header style={{ background: 'white', padding: '16px 20px', borderBottom: '1px solid #e2e8f0', position: 'sticky', top: 0, zIndex: 40, boxShadow: '0 2px 10px rgba(0,0,0,0.04)' }}>
+        <div style={{ maxWidth: '1240px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '20px', flexWrap: 'wrap' }}>
+          
+          {/* Logo */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
+            <div style={{ background: 'linear-gradient(135deg, #16a34a, #15803d)', color: 'white', width: '40px', height: '40px', borderRadius: '10px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: '900', fontSize: '20px' }}>
+              G
+            </div>
+            <div>
+              <h1 style={{ fontSize: '22px', fontWeight: '900', color: '#0f172a', margin: 0, letterSpacing: '-0.5px' }}>
+                Grossiste<span style={{ color: '#16a34a' }}>237</span><span style={{ fontSize: '12px', background: '#ffedd5', color: '#ea580c', padding: '2px 6px', borderRadius: '4px', marginLeft: '5px', verticalAlign: 'middle' }}>B2B</span>
+              </h1>
+              <p style={{ fontSize: '11px', color: '#64748b', margin: 0 }}>Plateforme d&apos;Approvisionnement Direct</p>
+            </div>
+          </div>
 
-      {/* CATALOGUE */}
-      <section style={{maxWidth: '1100px', margin: '0 auto', padding: '40px 20px'}}>
-        <h3 style={{fontSize: '26px', fontWeight: 'bold', marginBottom: '25px', color: '#111827'}}>Catalogue Produits</h3>
-        
-        <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px'}}>
-          {produits.map((p, i) => {
-            const message = encodeURIComponent(`Bonjour Grossiste237, je veux commander: ${p.nom} - ${p.prix}`);
-            return (
-              <div key={i} style={{background: 'white', borderRadius: '12px', padding: '20px', boxShadow: '0 4px 6px rgba(0,0,0,0.05)', border: '1px solid #e5e7eb'}}>
-                <div style={{display: 'flex', alignItems: 'center', gap: '15px'}}>
-                  <div style={{fontSize: '45px'}}>{p.img}</div>
-                  <div style={{flex: 1}}>
-                    <h4 style={{fontSize: '18px', fontWeight: 'bold', margin: '0 0 5px 0', color: '#1f2937'}}>{p.nom}</h4>
-                    <p style={{fontSize: '13px', color: '#6b7280', margin: '0 0 8px 0'}}>{p.desc}</p>
-                    <p style={{fontSize: '22px', fontWeight: 'bold', color: '#15803d', margin: '0 0 8px 0'}}>{p.prix}</p>
-                    <span style={{display: 'inline-block', padding: '4px 10px', borderRadius: '20px', fontSize: '12px', fontWeight: 'bold', background: p.stock === 'En stock' ? '#dcfce7' : '#ffedd5', color: p.stock === 'En stock' ? '#166534' : '#9a3412'}}>
-                      ● {p.stock}
-                    </span>
-                  </div>
-                </div>
-                <a href={`https://wa.me/${numero}?text=${message}`} 
-                   style={{marginTop: '15px', display: 'block', textAlign: 'center', background: '#16a34a', color: 'white', padding: '12px', borderRadius: '8px', textDecoration: 'none', fontWeight: 'bold'}}>
-                  Commander maintenant
-                </a>
-              </div>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* PIED DE PAGE */}
-      <footer style={{background: '#111827', color: 'white', padding: '30px 20px', marginTop: '40px'}}>
-        <div style={{maxWidth: '1100px', margin: '0 auto', textAlign: 'center'}}>
-          <p style={{fontSize: '18px', fontWeight: 'bold', margin: '0 0 10px 0'}}>Grossiste237 B2B</p>
-          <p style={{color: '#9ca3af', margin: '5px 0'}}>📞 Contact: +{numero}</p>
-          <p style={{color: '#9ca3af', margin: '5px 0'}}>📍 Yaoundé, Cameroun</p>
-          <p style={{color: '#6b7280', fontSize: '12px', marginTop: '15px'}}>© 2026 Grossiste237. Tous droits réservés.</p>
-        </div>
-      </footer>
-    </div>
-  );
-}
+          {/* Barre de recherche centrale style Alibaba */}
+          <div style={{ flex: '1', minWidth: '280px', maxWidth: '520px', display: 'flex', border: '2px solid #16a34a', borderRadius: '999px', overflow: 'hidden', background: '#f8fafc' }}>
+            <input
+              type="text"
