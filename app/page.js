@@ -240,7 +240,7 @@ export default function Home() {
         minHeight: "100vh",
       }}
     >
-      {/* BARRE SUPERIEURE DE CONFIANCE */}
+      {/* BARRE SUPERIEURE */}
       <div
         style={{
           background: "linear-gradient(90deg, #020617 0%, #0f172a 100%)",
@@ -262,15 +262,7 @@ export default function Home() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-            <span
-              style={{
-                color: "#4ade80",
-                fontWeight: "700",
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "5px",
-              }}
-            >
+            <span style={{ color: "#4ade80", fontWeight: "700" }}>
               ✓ Fournisseur Vérifié Cameroun
             </span>
             <span style={{ opacity: 0.3 }}>|</span>
@@ -292,7 +284,7 @@ export default function Home() {
         </div>
       </div>
 
-      {/* HEADER GLASSMORPHISM */}
+      {/* HEADER */}
       <header
         style={{
           background: "rgba(255, 255, 255, 0.96)",
@@ -311,3 +303,9 @@ export default function Home() {
             margin: "0 auto",
             display: "flex",
             justifyContent: "space-between",
+            alignItems: "center",
+            gap: "20px",
+            flexWrap: "wrap",
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
