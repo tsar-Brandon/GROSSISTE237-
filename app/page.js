@@ -20,7 +20,7 @@ export default function Home() {
             <h1 style={{fontSize: '22px', fontWeight: 'bold', color: '#166534', margin: 0}}>Grossiste237<span style={{color: '#16a34a'}}>.B2B</span></h1>
             <p style={{fontSize: '12px', color: '#6b7280', margin: 0}}>Prix Usine Direct</p>
           </div>
-          <a href={`https://wa.me/${numero}`} style={{background: '#16a34a', color: 'white', padding: '10px 18px', borderRadius: '8px', textDecoration: 'none', fontWeight: 'bold', fontSize: '14px'}}>
+          <a href={`https://wa.me{numero}`} style={{background: '#16a34a', color: 'white', padding: '10px 18px', borderRadius: '8px', textDecoration: 'none', fontWeight: 'bold', fontSize: '14px'}}>
             📱 WhatsApp
           </a>
         </div>
@@ -37,25 +37,28 @@ export default function Home() {
         <h3 style={{fontSize: '26px', fontWeight: 'bold', marginBottom: '25px', color: '#111827'}}>Catalogue Produits</h3>
         
         <div style={{display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '20px'}}>
-          {produits.map((p, i) => (
-            <div key={i} style={{background: 'white', borderRadius: '12px', padding: '20px', boxShadow: '0 4px 6px rgba(0,0,0,0.05)', border: '1px solid #e5e7eb'}}>
-              <div style={{display: 'flex', alignItems: 'center', gap: '15px'}}>
-                <div style={{fontSize: '45px'}}>{p.img}</div>
-                <div style={{flex: 1}}>
-                  <h4 style={{fontSize: '18px', fontWeight: 'bold', margin: '0 0 5px 0', color: '#1f2937'}}>{p.nom}</h4>
-                  <p style={{fontSize: '13px', color: '#6b7280', margin: '0 0 8px 0'}}>{p.desc}</p>
-                  <p style={{fontSize: '22px', fontWeight: 'bold', color: '#15803d', margin: '0 0 8px 0'}}>{p.prix}</p>
-                  <span style={{display: 'inline-block', padding: '4px 10px', borderRadius: '20px', fontSize: '12px', fontWeight: 'bold', background: p.stock === 'En stock' ? '#dcfce7' : '#ffedd5', color: p.stock === 'En stock' ? '#166534' : '#9a3412'}}>
-                    ● {p.stock}
-                  </span>
+          {produits.map((p, i) => {
+            const message = encodeURIComponent(`Bonjour Grossiste237, je veux commander: ${p.nom} - ${p.prix}`);
+            return (
+              <div key={i} style={{background: 'white', borderRadius: '12px', padding: '20px', boxShadow: '0 4px 6px rgba(0,0,0,0.05)', border: '1px solid #e5e7eb'}}>
+                <div style={{display: 'flex', alignItems: 'center', gap: '15px'}}>
+                  <div style={{fontSize: '45px'}}>{p.img}</div>
+                  <div style={{flex: 1}}>
+                    <h4 style={{fontSize: '18px', fontWeight: 'bold', margin: '0 0 5px 0', color: '#1f2937'}}>{p.nom}</h4>
+                    <p style={{fontSize: '13px', color: '#6b7280', margin: '0 0 8px 0'}}>{p.desc}</p>
+                    <p style={{fontSize: '22px', fontWeight: 'bold', color: '#15803d', margin: '0 0 8px 0'}}>{p.prix}</p>
+                    <span style={{display: 'inline-block', padding: '4px 10px', borderRadius: '20px', fontSize: '12px', fontWeight: 'bold', background: p.stock === 'En stock' ? '#dcfce7' : '#ffedd5', color: p.stock === 'En stock' ? '#166534' : '#9a3412'}}>
+                      ● {p.stock}
+                    </span>
+                  </div>
                 </div>
+                <a href={`https://wa.me{numero}?text=${message}`} 
+                   style={{marginTop: '15px', display: 'block', textAlign: 'center', background: '#16a34a', color: 'white', padding: '12px', borderRadius: '8px', textDecoration: 'none', fontWeight: 'bold'}}>
+                  Commander maintenant
+                </a>
               </div>
-              <a href={`https://wa.me/${numero}?text=Bonjour Grossiste237, je veux commander: ${p.nom} - ${p.prix}`} 
-                 style={{marginTop: '15px', display: 'block', textAlign: 'center', background: '#16a34a', color: 'white', padding: '12px', borderRadius: '8px', textDecoration: 'none', fontWeight: 'bold'}}>
-                Commander maintenant
-              </a>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
 
@@ -69,5 +72,5 @@ export default function Home() {
         </div>
       </footer>
     </div>
-  )
+  );
 }
