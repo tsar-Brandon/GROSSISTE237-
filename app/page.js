@@ -20,7 +20,7 @@ export default function Home() {
             <h1 style={{fontSize: '22px', fontWeight: 'bold', color: '#166534', margin: 0}}>Grossiste237<span style={{color: '#16a34a'}}>.B2B</span></h1>
             <p style={{fontSize: '12px', color: '#6b7280', margin: 0}}>Prix Usine Direct</p>
           </div>
-          <a href={`https://wa.me{numero}`} style={{background: '#16a34a', color: 'white', padding: '10px 18px', borderRadius: '8px', textDecoration: 'none', fontWeight: 'bold', fontSize: '14px'}}>
+          <a href={`https://wa.me/${numero}`} style={{background: '#16a34a', color: 'white', padding: '10px 18px', borderRadius: '8px', textDecoration: 'none', fontWeight: 'bold', fontSize: '14px'}}>
             📱 WhatsApp
           </a>
         </div>
@@ -52,7 +52,7 @@ export default function Home() {
                     </span>
                   </div>
                 </div>
-                <a href={`https://wa.me{numero}?text=${message}`} 
+                <a href={`https://wa.me/${numero}?text=${message}`} 
                    style={{marginTop: '15px', display: 'block', textAlign: 'center', background: '#16a34a', color: 'white', padding: '12px', borderRadius: '8px', textDecoration: 'none', fontWeight: 'bold'}}>
                   Commander maintenant
                 </a>
